@@ -1,35 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Playfair_Display, Pacifico } from "next/font/google";
-import "./globals.css";
-import Navbar from "@/components/Navbar";
+import { Fraunces, Public_Sans } from "next/font/google";
+import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import SmoothScroll from "@/components/SmoothScroll";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import LoadingScreen from "@/components/LoadingScreen";
+import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
+  weight: "variable",
+  style: ["normal", "italic"],
+  axes: ["opsz", "SOFT", "WONK"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const publicSans = Public_Sans({
+  variable: "--font-public-sans",
   subsets: ["latin"],
-});
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-});
-
-const pacifico = Pacifico({
-  variable: "--font-pacifico",
-  weight: "400",
-  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Ghion Hotel | Addis Ababa",
-  description: "Experience the unparalleled elegance of Ghion Hotel.",
+  title: "Ghion Hotel — Addis Ababa | Imperial Heritage & Living Garden",
+  description:
+    "Ghion Hotel, Addis Ababa: a former imperial residence turned garden-palace hotel, home to the African Jazz Village and the city's grandest gardens since 1951.",
 };
 
 export default function RootLayout({
@@ -40,17 +33,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} ${pacifico.variable} scroll-smooth antialiased`}
+      className={`${fraunces.variable} ${publicSans.variable} h-full antialiased`}
     >
-      <body className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-500">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <SmoothScroll>
-            <Navbar />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-          </SmoothScroll>
-        </ThemeProvider>
+      <body className="min-h-full flex flex-col bg-ivory text-walnut">
+        <LoadingScreen />
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );

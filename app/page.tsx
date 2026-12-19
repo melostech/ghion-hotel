@@ -1,15 +1,21 @@
 import Hero from "@/components/Hero";
-import AboutUs from "@/components/AboutUs";
-import Services from "@/components/Services";
-import BookContact from "@/components/BookContact";
+import BookingWidget from "@/components/BookingWidget";
+import Welcome from "@/components/Welcome";
+import RoomHighlights from "@/components/RoomHighlights";
+import Amenities from "@/components/Amenities";
+import GalleryPreview from "@/components/GalleryPreview";
+import CallToAction from "@/components/CallToAction";
 
 export default function Home() {
   return (
-    <div className="w-full flex flex-col items-center justify-center">
+    <>
       <Hero />
-      <AboutUs />
-      <Services />
-      <BookContact />
-    </div>
+      <BookingWidget />
+      <Welcome />
+      <RoomHighlights />
+      <Amenities />
+      <GalleryPreview />
+      <CallToAction />
+    </>
   );
 }
